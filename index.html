@@ -265,128 +265,7 @@
             padding-bottom: calc(12px + env(safe-area-inset-bottom));
         }
 
-
-        /* Modulo Partita (terzo shortcut nella Home) */
-        .partita-main {
-            max-width: 720px;
-            margin: 0 auto;
-            padding: 14px 12px calc(36px + env(safe-area-inset-bottom));
-            display: flex;
-            flex-direction: column;
-            gap: 14px;
-        }
-
-        .scoreboard-card {
-            background: linear-gradient(145deg, rgba(16, 185, 129, 0.14), var(--bg-card));
-            border: 1px solid var(--border-strong);
-            border-radius: var(--radius);
-            padding: 16px 14px;
-        }
-
-        .teams-names-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 10px;
-            margin-bottom: 12px;
-        }
-
-        .score-board-grid {
-            display: grid;
-            grid-template-columns: 1fr auto 1fr;
-            align-items: center;
-            gap: 8px;
-            margin: 8px 0 14px;
-        }
-
-        .score-panel {
-            background: var(--bg-input);
-            border: 1px solid var(--border);
-            border-radius: var(--radius);
-            padding: 12px 8px;
-            text-align: center;
-            display: flex;
-            flex-direction: column;
-            gap: 8px;
-        }
-
-        .score-team-title {
-            font-size: 12px;
-            font-weight: 900;
-            text-transform: uppercase;
-            color: var(--text-muted);
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
-        }
-
-        .score-big {
-            font-size: 46px;
-            font-weight: 900;
-            line-height: 1;
-            color: #ffffff;
-            letter-spacing: -0.03em;
-        }
-
-        .score-btns {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 6px;
-        }
-
-        .score-sep {
-            font-size: 24px;
-            font-weight: 900;
-            color: var(--text-soft);
-        }
-
-        .timer-box {
-            background: var(--bg-input);
-            border: 1px solid var(--border-strong);
-            border-radius: var(--radius);
-            padding: 14px 12px;
-            text-align: center;
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-        }
-
-        .timer-display {
-            font-size: 42px;
-            font-weight: 900;
-            font-variant-numeric: tabular-nums;
-            letter-spacing: 0.04em;
-            color: var(--emerald-light);
-            line-height: 1;
-        }
-
-        .timer-controls {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 8px;
-        }
-
-        .preset-row {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 6px;
-        }
-
-        .preset-btn {
-            padding: 8px 4px;
-            border-radius: 10px;
-            border: 1px solid var(--border-strong);
-            background: var(--bg-card-alt);
-            color: var(--text-muted);
-            font-size: 12px;
-            font-weight: 800;
-            cursor: pointer;
-        }
-
-        .preset-btn.active {
-            background: var(--emerald-bg);
-            border-color: var(--emerald-light);
-            color: var(--emerald-light);
-        }
+        
 
         /* Header fisso con safe-area superiore iPhone */
         .app-header {
@@ -1220,6 +1099,72 @@
             gap: 10px;
         }
 
+
+        /* Preview e upload PDF (Allenamento & Pre-Gara) */
+        .pdf-dropzone {
+            border: 1.5px dashed var(--border-strong);
+            background: var(--bg-input);
+            border-radius: var(--radius-sm);
+            padding: 18px 14px;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .pdf-meta-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            background: var(--bg-card-alt);
+            border: 1px solid var(--border-strong);
+            border-radius: var(--radius-sm);
+            padding: 10px 12px;
+            font-size: 12px;
+        }
+
+        .pdf-viewer-frame {
+            width: 100%;
+            height: 460px;
+            border: 1px solid var(--border-strong);
+            border-radius: var(--radius-sm);
+            background: #ffffff;
+            margin-top: 12px;
+        }
+
+
+        .sync-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 5px 10px;
+            border-radius: 999px;
+            background: rgba(56, 189, 248, 0.14);
+            border: 1px solid rgba(56, 189, 248, 0.4);
+            color: #bae6fd;
+            font-size: 11px;
+            font-weight: 800;
+            white-space: nowrap;
+            cursor: pointer;
+        }
+        .sync-pill.offline {
+            background: var(--amber-bg);
+            border-color: rgba(245, 158, 11, 0.45);
+            color: #fcd34d;
+        }
+        .sync-pill.synced {
+            background: var(--emerald-bg);
+            border-color: rgba(16, 185, 129, 0.45);
+            color: #a7f3d0;
+        }
+        .sync-pill.error {
+            background: var(--rose-bg);
+            border-color: rgba(244, 63, 94, 0.45);
+            color: #fda4af;
+        }
+
         .hidden {
             display: none !important;
         }
@@ -1282,9 +1227,12 @@
                     <p>Sorteggio &amp; Classifica • Zero Esclusi</p>
                 </div>
             </div>
-            <div class="present-pill">
-                <span class="dot-live"></span>
-                <span id="hdr-present">0</span> presenti
+            <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap; justify-content:flex-end;">
+                <button type="button" id="btn-sync-pill" class="sync-pill offline" title="Sincronizza con Google Fogli">Sync: --</button>
+                <div class="present-pill">
+                    <span class="dot-live"></span>
+                    <span id="hdr-present">0</span> presenti
+                </div>
             </div>
         </div>
         <div class="cat-bar-wrap">
@@ -1447,14 +1395,24 @@
             <div class="card">
                 <div class="card-header">
                     <div>
-                        <div class="card-title">Dati &amp; Backup</div>
-                        <div class="card-subtitle">I dati restano salvati su questo telefono. Esporta il file JSON per passarli a Luca o Alessandro.</div>
+                        <div class="card-title">Sincronizzazione Staff (Google Fogli)</div>
+                        <div class="card-subtitle">Lavora offline in campo; appena c&rsquo;&egrave; rete invia la coda e aggiorna presenze, sedute e classifiche.</div>
                     </div>
+                    <span id="sync-queue-badge" class="rule-badge">0 in coda</span>
                 </div>
-                <div style="display: flex; flex-direction: column; gap: 8px;">
-                    <button type="button" id="btn-export-json" class="btn btn-primary btn-block">Esporta Backup JSON</button>
-                    <button type="button" id="btn-import-json" class="btn btn-secondary btn-block">Importa Backup JSON</button>
-                    <input id="input-import-file" type="file" accept=".json,application/json" class="hidden">
+                <div style="display:flex; flex-direction:column; gap:8px;">
+                    <input id="input-coach-name" class="text-input" type="text" placeholder="Nome allenatore / dispositivo (es. Luca - iPhone)" autocomplete="off">
+                    <input id="input-sheets-url" class="text-input" type="url" placeholder="URL Web App Google Apps Script" autocomplete="off">
+                    <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+                        <button type="button" id="btn-save-sync-config" class="btn btn-secondary">Salva Config</button>
+                        <button type="button" id="btn-sync-now" class="btn btn-primary">Sincronizza Ora</button>
+                    </div>
+                    <button type="button" id="btn-pull-standings" class="btn btn-ghost">Aggiorna Classifiche da Foglio</button>
+                    <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+                        <button type="button" id="btn-push-attendance" class="btn btn-secondary">Invia Presenze Ora</button>
+                        <button type="button" id="btn-push-standings" class="btn btn-secondary">Invia Classifica Ora</button>
+                    </div>
+                    <div id="sync-status-text" style="font-size:12px; color:var(--text-muted);">Stato: pronto</div>
                 </div>
             </div>
 
@@ -1478,6 +1436,19 @@
                 </div>
                 <div id="history-list"></div>
             </div>
+
+            <details class="card" style="padding: 14px;">
+                <summary style="cursor: pointer; list-style: none; display: flex; align-items: center; justify-content: space-between; font-size: 13px; font-weight: 800; color: var(--text-muted);">
+                    <span>Backup avanzato / Tecnico (JSON)</span>
+                    <span style="font-size: 11px; opacity: 0.8;">Apri ▾</span>
+                </summary>
+                <div style="margin-top: 12px; display: flex; flex-direction: column; gap: 8px;">
+                    <div class="card-subtitle" style="margin-top: 0;">Solo per emergenze o cambio telefono: esporta/importa il file JSON completo dello stato.</div>
+                    <button type="button" id="btn-export-json" class="btn btn-primary btn-block">Esporta Backup JSON</button>
+                    <button type="button" id="btn-import-json" class="btn btn-secondary btn-block">Importa Backup JSON</button>
+                    <input id="input-import-file" type="file" accept=".json,application/json" class="hidden">
+                </div>
+            </details>
         </section>
 
     </main>
@@ -1517,9 +1488,12 @@
                         <p id="train-hdr-sub">Gruppi Fissi di Seduta • Zero Esclusi</p>
                     </div>
                 </div>
-                <div class="present-pill">
-                    <span class="dot-live"></span>
-                    <span id="train-hdr-present">0</span> presenti
+                <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap; justify-content:flex-end;">
+                    <button type="button" class="sync-pill offline btn-sync-pill-global" title="Sincronizza con Google Fogli">Sync: --</button>
+                    <div class="present-pill">
+                        <span class="dot-live"></span>
+                        <span id="train-hdr-present">0</span> presenti
+                    </div>
                 </div>
             </div>
             <div class="cat-bar-wrap">
@@ -1603,8 +1577,28 @@
                 <div class="card">
                     <div class="card-header">
                         <div>
-                            <div class="card-title">PDF Seduta • <span class="cat-label accent">Esordienti</span></div>
-                            <div class="card-subtitle">Carica il PDF della seduta d'allenamento per leggerlo direttamente qui.</div>
+                            <div class="card-title">Cartella Sedute (Google Drive)</div>
+                            <div class="card-subtitle">Link fisso dello staff dove tu e Alessandro caricate i PDF delle sedute.</div>
+                        </div>
+                        <span id="tdrive-status-badge" class="rule-badge">Da configurare</span>
+                    </div>
+                    <div style="display:flex; flex-direction:column; gap:8px;">
+                        <button type="button" id="tbtn-open-drive" class="btn btn-primary btn-block">Apri Cartella Sedute su Drive ↗</button>
+                        <details style="margin-top:4px;">
+                            <summary style="cursor:pointer; font-size:12px; font-weight:800; color:var(--text-muted); list-style:none;">Imposta / Modifica link Drive ▾</summary>
+                            <div class="input-row" style="margin-top:8px;">
+                                <input id="tinput-drive-url" class="text-input" type="url" placeholder="https://drive.google.com/..." autocomplete="off">
+                                <button type="button" id="tbtn-save-drive-url" class="btn btn-secondary">Salva</button>
+                            </div>
+                        </details>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <div>
+                            <div class="card-title">PDF Locale (Solo per te) • <span class="cat-label accent">Esordienti</span></div>
+                            <div class="card-subtitle">Opzionale: carica un PDF dal telefono solo per consultarlo al volo.</div>
                         </div>
                     </div>
 
@@ -1647,10 +1641,33 @@
                     </div>
                 </div>
             </section>
+
+            <!-- SCHEDA D: BACKUP ALLENAMENTO -->
+            <section id="tview-backup" class="train-view">
+                <div class="card">
+                    <div class="card-header">
+                        <div>
+                            <div class="card-title">Sincronizzazione &amp; Invio • <span class="cat-label accent">Esordienti</span></div>
+                            <div class="card-subtitle">Invia le presenze di allenamento sul Foglio Google senza uscire da questa sezione.</div>
+                        </div>
+                        <span id="tsync-queue-badge" class="rule-badge">0 in coda</span>
+                    </div>
+                    <div style="display:flex; flex-direction:column; gap:8px;">
+                        <input id="tinput-coach-name" class="text-input" type="text" placeholder="Nome allenatore / dispositivo (es. Luca - iPhone)" autocomplete="off">
+                        <input id="tinput-sheets-url" class="text-input" type="url" placeholder="URL Web App Google Apps Script" autocomplete="off">
+                        <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+                            <button type="button" id="tbtn-save-sync-config" class="btn btn-secondary">Salva Config</button>
+                            <button type="button" id="tbtn-sync-now" class="btn btn-primary">Sincronizza Ora</button>
+                        </div>
+                        <button type="button" id="tbtn-push-attendance" class="btn btn-primary btn-block">Invia Presenze Ora</button>
+                        <div id="tsync-status-text" style="font-size:12px; color:var(--text-muted);">Stato: pronto</div>
+                    </div>
+                </div>
+            </section>
         </main>
 
         <nav class="train-bottom-nav" aria-label="Navigazione allenamento">
-            <div class="nav-inner" style="grid-template-columns: repeat(3, 1fr);">
+            <div class="nav-inner" style="grid-template-columns: repeat(4, 1fr);">
                 <button type="button" class="nav-btn active" data-ttab="presenze">
                     <span class="nav-icon" aria-hidden="true">&#128101;</span>
                     <span>Presenze</span>
@@ -1662,6 +1679,10 @@
                 <button type="button" class="nav-btn" data-ttab="seduta">
                     <span class="nav-icon" aria-hidden="true">&#128203;</span>
                     <span>Seduta</span>
+                </button>
+                <button type="button" class="nav-btn" data-ttab="backup">
+                    <span class="nav-icon" aria-hidden="true">&#128190;</span>
+                    <span>Backup</span>
                 </button>
             </div>
         </nav>
@@ -1679,9 +1700,12 @@
                         <p>Pre-gara, Gruppi (max 4) &amp; Report</p>
                     </div>
                 </div>
-                <div class="present-pill">
-                    <span class="dot-live"></span>
-                    <span id="partita-hdr-present">0</span> presenti
+                <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap; justify-content:flex-end;">
+                    <button type="button" class="sync-pill offline btn-sync-pill-global" title="Sincronizza con Google Fogli">Sync: --</button>
+                    <div class="present-pill">
+                        <span class="dot-live"></span>
+                        <span id="partita-hdr-present">0</span> presenti
+                    </div>
                 </div>
             </div>
             <div class="cat-bar-wrap">
@@ -1728,8 +1752,28 @@
                 <div class="card">
                     <div class="card-header">
                         <div>
-                            <div class="card-title">Attività Pre-Gara • <span class="cat-label accent">Esordienti</span></div>
-                            <div class="card-subtitle">Carica il PDF delle attività pre-gara per questa categoria.</div>
+                            <div class="card-title">Attività Pre-Gara (Google Drive)</div>
+                            <div class="card-subtitle">Link fisso al documento o cartella Pre-Gara condivisa con lo staff.</div>
+                        </div>
+                        <span id="pdrive-status-badge" class="rule-badge">Da configurare</span>
+                    </div>
+                    <div style="display:flex; flex-direction:column; gap:8px;">
+                        <button type="button" id="pbtn-open-drive" class="btn btn-primary btn-block">Apri Pre-Gara su Drive ↗</button>
+                        <details style="margin-top:4px;">
+                            <summary style="cursor:pointer; font-size:12px; font-weight:800; color:var(--text-muted); list-style:none;">Imposta / Modifica link Drive ▾</summary>
+                            <div class="input-row" style="margin-top:8px;">
+                                <input id="pinput-drive-url" class="text-input" type="url" placeholder="https://drive.google.com/..." autocomplete="off">
+                                <button type="button" id="pbtn-save-drive-url" class="btn btn-secondary">Salva</button>
+                            </div>
+                        </details>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <div>
+                            <div class="card-title">PDF Locale (Solo per te) • <span class="cat-label accent">Esordienti</span></div>
+                            <div class="card-subtitle">Opzionale: carica un PDF dal telefono solo per consultarlo al volo.</div>
                         </div>
                     </div>
 
@@ -1837,10 +1881,33 @@
                     </div>
                 </div>
             </section>
+
+            <!-- SCHEDA 5: BACKUP PARTITA -->
+            <section id="pview-backup" class="partita-view">
+                <div class="card">
+                    <div class="card-header">
+                        <div>
+                            <div class="card-title">Sincronizzazione &amp; Invio • <span class="cat-label accent">Esordienti</span></div>
+                            <div class="card-subtitle">Invia la fotografia delle presenze sul Foglio Google a fine seduta o partita.</div>
+                        </div>
+                        <span id="psync-queue-badge" class="rule-badge">0 in coda</span>
+                    </div>
+                    <div style="display:flex; flex-direction:column; gap:8px;">
+                        <input id="pinput-coach-name" class="text-input" type="text" placeholder="Nome allenatore / dispositivo (es. Luca - iPhone)" autocomplete="off">
+                        <input id="pinput-sheets-url" class="text-input" type="url" placeholder="URL Web App Google Apps Script" autocomplete="off">
+                        <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+                            <button type="button" id="pbtn-save-sync-config" class="btn btn-secondary">Salva Config</button>
+                            <button type="button" id="pbtn-sync-now" class="btn btn-primary">Sincronizza Ora</button>
+                        </div>
+                        <button type="button" id="pbtn-push-attendance" class="btn btn-primary btn-block">Invia Presenze Ora</button>
+                        <div id="psync-status-text" style="font-size:12px; color:var(--text-muted);">Stato: pronto</div>
+                    </div>
+                </div>
+            </section>
         </main>
 
         <nav class="train-bottom-nav" aria-label="Navigazione partita">
-            <div class="nav-inner" style="grid-template-columns: repeat(4, 1fr);">
+            <div class="nav-inner" style="grid-template-columns: repeat(5, 1fr);">
                 <button type="button" class="nav-btn active" data-ptab="presenze">
                     <span class="nav-icon" aria-hidden="true">&#128101;</span>
                     <span>Presenze</span>
@@ -1856,6 +1923,10 @@
                 <button type="button" class="nav-btn" data-ptab="report">
                     <span class="nav-icon" aria-hidden="true">&#128221;</span>
                     <span>Report</span>
+                </button>
+                <button type="button" class="nav-btn" data-ptab="backup">
+                    <span class="nav-icon" aria-hidden="true">&#128190;</span>
+                    <span>Backup</span>
                 </button>
             </div>
         </nav>
@@ -1899,7 +1970,7 @@
                     'NOBILI RICCARDO', 'GUEYE ABRAMO'
                 ],
                 esordienti: [
-                    'CAZZATO EDOARDO', 'FORCELLINI MANUEL', 'MARIANI GABRIELI', 'MARUCCI FLAVIO',
+                    'CAZZATO EDOARDO', 'FORCELLINI MANUEL', 'MARIANI GABRIELE', 'MARUCCI FLAVIO',
                     'MOHAMED MARAWAN', 'PETROCCHI MATTEO', 'SANTARELLI THOMAS', 'TRIDICO RICCARDO',
                     'MURALES CARL', 'BEN CHERIFA SALAH', 'BOCI ANTONIO', 'CASANICA LUCA',
                     'CRUCIANI MATTEO', 'GENTILI DIEGO', 'GRILLINI FLAVIO', 'IYOMI ISAAC',
@@ -1919,7 +1990,7 @@
                 under_19: [
                     'ANTONELLI RAFFAELE', 'API VALERIO GAIO', 'BERNARDINI RAFFAELLO', 'BIANCHI FRANCESCO',
                     'CASANICA MATTEO (07)', 'CHILELLI FRANCESCO', 'DE SANTIS LORENZO', 'DOMENICI RICCARDO (07)',
-                    'GUADAGNI NICOLAS', 'LORETI FRANCESCO', 'MAURIZI Mattias (06)', 'MAURIZI SERGIO',
+                    'GUADAGNI NICOLAS', 'LORETI FRANCESCO', 'MAURIZI MATTIAS (06)', 'MAURIZI SERGIO',
                     'MAZZEI ALESSIO CLAUDIO', 'MELILLI TOMMASO', 'PICCAROZZI ETTORE', 'PIERMARINI CHRISTIAN',
                     'RUFINI GABRIELE', 'SALUSTRI EDOARDO', 'SPOLTORE MANUEL', 'TESTI LORENZO'
                 ]
@@ -2788,7 +2859,7 @@
                     if (raw) {
                         var parsed = JSON.parse(raw);
                         if (parsed && typeof parsed === 'object') {
-                            if (['presenze', 'gruppi', 'seduta'].indexOf(parsed.activeTab) !== -1) {
+                            if (['presenze', 'gruppi', 'seduta', 'backup'].indexOf(parsed.activeTab) !== -1) {
                                 trainGroupsState.activeTab = parsed.activeTab;
                             }
                             if (parsed.byCat && typeof parsed.byCat === 'object') {
@@ -2953,7 +3024,7 @@
             }
 
             function switchTrainTab(tab) {
-                if (['presenze', 'gruppi', 'seduta'].indexOf(tab) === -1) return;
+                if (['presenze', 'gruppi', 'seduta', 'backup'].indexOf(tab) === -1) return;
                 trainGroupsState.activeTab = tab;
                 var views = document.querySelectorAll('.train-view');
                 for (var i = 0; i < views.length; i++) views[i].classList.remove('active');
@@ -3254,6 +3325,7 @@
             var PARTITA_STORAGE_KEY = 'la_random_partita_state_v2';
             var MAX_PARTITA_GROUPS = 4;
             var MAX_PLAYERS_PER_GROUP = 9;
+            var DEFAULT_REPORT_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSeSK5vcsVl1oYUy5jPb-BW1otWLqWrfGdifQBAYBmxoHGMVoQ/viewform';
 
             var partitaState = {
                 activeTab: 'presenze',
@@ -3312,7 +3384,7 @@
                 if (!partitaState.byCat[catId]) {
                     var defFmt = makeFormation(1, 2);
                     partitaState.byCat[catId] = {
-                        reportUrl: '',
+                        reportUrl: DEFAULT_REPORT_URL,
                         activeFormationId: defFmt.id,
                         formations: [defFmt]
                     };
@@ -3334,7 +3406,7 @@
                     }
                 }
                 if (!found) pCat.activeFormationId = pCat.formations[0].id;
-                if (typeof pCat.reportUrl !== 'string') pCat.reportUrl = '';
+                if (typeof pCat.reportUrl !== 'string' || !pCat.reportUrl.trim()) pCat.reportUrl = DEFAULT_REPORT_URL;
                 return pCat;
             }
 
@@ -3344,7 +3416,7 @@
                     if (raw) {
                         var parsed = JSON.parse(raw);
                         if (parsed && typeof parsed === 'object') {
-                            if (['presenze', 'pregara', 'gruppi', 'report'].indexOf(parsed.activeTab) !== -1) {
+                            if (['presenze', 'pregara', 'gruppi', 'report', 'backup'].indexOf(parsed.activeTab) !== -1) {
                                 partitaState.activeTab = parsed.activeTab;
                             }
                             if (parsed.byCat && typeof parsed.byCat === 'object') {
@@ -3596,7 +3668,7 @@
             }
 
             function switchPartitaTab(tab) {
-                if (['presenze', 'pregara', 'gruppi', 'report'].indexOf(tab) === -1) return;
+                if (['presenze', 'pregara', 'gruppi', 'report', 'backup'].indexOf(tab) === -1) return;
                 partitaState.activeTab = tab;
                 var views = document.querySelectorAll('.partita-view');
                 for (var i = 0; i < views.length; i++) views[i].classList.remove('active');
@@ -3897,13 +3969,29 @@
                 /* Link Report Post-Gara */
                 document.getElementById('pbtn-save-report-url').addEventListener('click', function () {
                     var raw = document.getElementById('pinput-report-url').value.trim();
-                    if (raw && !/^https?:\/\//i.test(raw)) {
+                    if (!raw) {
+                        getPartitaCat().reportUrl = DEFAULT_REPORT_URL;
+                        savePartitaState();
+                        renderPartitaReportLink();
+                        toast('Ripristinato link predefinito', 'info');
+                        return;
+                    }
+                    if (!/^https?:\/\//i.test(raw)) {
                         raw = 'https://' + raw;
                     }
-                    getPartitaCat().reportUrl = raw;
-                    savePartitaState();
-                    renderPartitaReportLink();
-                    toast(raw ? 'Link report salvato' : 'Link rimosso', raw ? '' : 'info');
+                    try {
+                        var parsedUrl = new URL(raw);
+                        if (parsedUrl.protocol !== 'http:' && parsedUrl.protocol !== 'https:') {
+                            toast('Usa un link valido (http/https)', 'err');
+                            return;
+                        }
+                        getPartitaCat().reportUrl = parsedUrl.href;
+                        savePartitaState();
+                        renderPartitaReportLink();
+                        toast('Link report salvato');
+                    } catch (err) {
+                        toast('URL non valido', 'err');
+                    }
                 });
 
                 document.getElementById('pbtn-open-report-url').addEventListener('click', function () {
@@ -3917,14 +4005,583 @@
                 });
 
                 document.getElementById('pbtn-clear-report-url').addEventListener('click', function () {
-                    getPartitaCat().reportUrl = '';
+                    getPartitaCat().reportUrl = DEFAULT_REPORT_URL;
                     savePartitaState();
                     renderPartitaReportLink();
-                    toast('Link report rimosso', 'info');
+                    toast('Ripristinato link report predefinito', 'info');
                 });
             }
 
+
+            /* ===================== SYNC STAFF GOOGLE FOGLI (OFFLINE QUEUE) ===================== */
+            var SYNC_CFG_KEY = 'la_random_sheets_cfg_v1';
+            var SYNC_QUEUE_KEY = 'la_random_sync_queue_v1';
+            var DEFAULT_SHEETS_URL = 'https://script.google.com/macros/s/AKfycbznO54LKE2tPKhbEAhQs-kI-ODWTOUzPFOV4j5F3dDCDlcvtay4-j-VjfWepX14soH7/exec';
+
+            var syncCfg = {
+                url: DEFAULT_SHEETS_URL,
+                coach: '',
+                lastSync: ''
+            };
+            var syncQueue = [];
+            var isSyncing = false;
+
+            function loadSyncCfg() {
+                try {
+                    var raw = window.localStorage.getItem(SYNC_CFG_KEY);
+                    if (raw) {
+                        var parsed = JSON.parse(raw);
+                        if (parsed && typeof parsed === 'object') {
+                            syncCfg.url = (typeof parsed.url === 'string' && parsed.url.trim()) ? parsed.url.trim() : DEFAULT_SHEETS_URL;
+                            syncCfg.coach = typeof parsed.coach === 'string' ? parsed.coach : '';
+                            syncCfg.lastSync = typeof parsed.lastSync === 'string' ? parsed.lastSync : '';
+                        }
+                    }
+                } catch (e) {}
+                try {
+                    var qRaw = window.localStorage.getItem(SYNC_QUEUE_KEY);
+                    if (qRaw) {
+                        var qParsed = JSON.parse(qRaw);
+                        if (Array.isArray(qParsed)) syncQueue = qParsed;
+                    }
+                } catch (e) {}
+            }
+
+            function saveSyncCfg() {
+                try { window.localStorage.setItem(SYNC_CFG_KEY, JSON.stringify(syncCfg)); } catch (e) {}
+            }
+
+            function saveSyncQueue() {
+                try { window.localStorage.setItem(SYNC_QUEUE_KEY, JSON.stringify(syncQueue)); } catch (e) {}
+            }
+
+            function getCoachLabel() {
+                var c = (syncCfg.coach || '').trim();
+                if (c) return c;
+                return navigator.platform ? ('Staff (' + navigator.platform + ')') : 'Staff';
+            }
+
+            function enqueueSheetRows(sheetName, rows) {
+                if (!rows || !rows.length) return;
+                syncQueue.push({
+                    id: 'q_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 6),
+                    sheet: sheetName,
+                    rows: rows,
+                    createdAt: new Date().toISOString()
+                });
+                saveSyncQueue();
+                renderSyncUI();
+                if (navigator.onLine) {
+                    flushSyncQueue(true);
+                }
+            }
+
+            function renderSyncUI(customStatus, kind) {
+                var badgeIds = ['sync-queue-badge', 'tsync-queue-badge', 'psync-queue-badge', 'modal-sync-queue-badge'];
+                var urlIds = ['input-sheets-url', 'tinput-sheets-url', 'pinput-sheets-url', 'modal-input-sheets-url'];
+                var coachIds = ['input-coach-name', 'tinput-coach-name', 'pinput-coach-name', 'modal-input-coach-name'];
+                var statusIds = ['sync-status-text', 'tsync-status-text', 'psync-status-text', 'modal-sync-status-text'];
+                var pills = document.querySelectorAll('#btn-sync-pill, .btn-sync-pill-global');
+
+                badgeIds.forEach(function (id) {
+                    var el = document.getElementById(id);
+                    if (el) el.textContent = syncQueue.length + ' in coda';
+                });
+                urlIds.forEach(function (id) {
+                    var el = document.getElementById(id);
+                    if (el && document.activeElement !== el) el.value = syncCfg.url || DEFAULT_SHEETS_URL;
+                });
+                coachIds.forEach(function (id) {
+                    var el = document.getElementById(id);
+                    if (el && document.activeElement !== el) el.value = syncCfg.coach || '';
+                });
+
+                var online = navigator.onLine;
+                var pillLabel = 'Sync OK';
+                var pillCls = 'synced';
+                if (isSyncing) { pillLabel = 'Sync...'; pillCls = 'offline'; }
+                else if (kind === 'error') { pillLabel = 'Sync err'; pillCls = 'error'; }
+                else if (!online) { pillLabel = 'Offline (' + syncQueue.length + ')'; pillCls = 'offline'; }
+                else if (syncQueue.length > 0) { pillLabel = 'In coda (' + syncQueue.length + ')'; pillCls = 'offline'; }
+
+                for (var pi = 0; pi < pills.length; pi++) {
+                    pills[pi].classList.remove('offline', 'synced', 'error');
+                    pills[pi].textContent = pillLabel;
+                    pills[pi].classList.add(pillCls);
+                }
+
+                var statusText = customStatus ? customStatus : (
+                    (online ? 'Online' : 'Offline') + ' • ' + syncQueue.length + ' azioni in coda' +
+                    (syncCfg.lastSync ? (' • Ultimo sync: ' + syncCfg.lastSync) : '')
+                );
+                statusIds.forEach(function (id) {
+                    var el = document.getElementById(id);
+                    if (el) el.textContent = statusText;
+                });
+            }
+
+            function postBatchToSheet(url, item) {
+                return fetch(url, {
+                    method: 'POST',
+                    mode: 'no-cors',
+                    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                    body: JSON.stringify({
+                        sheet: item.sheet,
+                        rows: item.rows
+                    })
+                });
+            }
+
+            function flushSyncQueue(silent) {
+                var url = (syncCfg.url || DEFAULT_SHEETS_URL || '').trim();
+                if (!url) {
+                    if (!silent) toast('Imposta prima l\'URL della Web App', 'err');
+                    return;
+                }
+                if (!navigator.onLine) {
+                    renderSyncUI('Sei offline: le ' + syncQueue.length + ' azioni restano in coda.', 'offline');
+                    if (!silent) toast('Nessuna rete: salvato in coda offline', 'info');
+                    return;
+                }
+                if (!syncQueue.length) {
+                    syncCfg.lastSync = new Date().toLocaleTimeString('it-IT', { hour: '2-digit', minute: '2-digit' });
+                    saveSyncCfg();
+                    renderSyncUI();
+                    if (!silent) toast('Tutto sincronizzato', 'info');
+                    return;
+                }
+                if (isSyncing) return;
+                isSyncing = true;
+                renderSyncUI('Invio coda in corso...');
+
+                var pending = syncQueue.slice();
+                var chain = Promise.resolve();
+                var sentCount = 0;
+
+                pending.forEach(function (item) {
+                    chain = chain.then(function () {
+                        return postBatchToSheet(url, item).then(function () {
+                            sentCount++;
+                            syncQueue = syncQueue.filter(function (q) { return q.id !== item.id; });
+                            saveSyncQueue();
+                        });
+                    });
+                });
+
+                chain.then(function () {
+                    isSyncing = false;
+                    syncCfg.lastSync = new Date().toLocaleTimeString('it-IT', { hour: '2-digit', minute: '2-digit' });
+                    saveSyncCfg();
+                    renderSyncUI('Sincronizzati ' + sentCount + ' blocchi su Google Fogli.', 'synced');
+                    if (!silent) toast('Sincronizzazione completata!');
+                }).catch(function () {
+                    isSyncing = false;
+                    renderSyncUI('Errore di rete durante la sync: riprova tra poco.', 'error');
+                    if (!silent) toast('Errore di sincronizzazione', 'err');
+                });
+            }
+
+            function pushStandingsSnapshotToSheet() {
+                var cat = getCat();
+                var catName = getCatMeta().name;
+                var rows = computeStandings(cat);
+                var nowIso = new Date().toISOString();
+                var sheetRows = rows.map(function (r) {
+                    var pct = r.g > 0 ? (r.v / r.g) : 0;
+                    return [catName, r.name, r.pt, r.g, r.v, r.p, r.s, pct];
+                });
+                if (sheetRows.length) {
+                    enqueueSheetRows('Classifiche', sheetRows.map(function (sr) {
+                        return sr.concat([nowIso]);
+                    }));
+                }
+            }
+
+            function bindSyncEvents() {
+                loadSyncCfg();
+                renderSyncUI();
+
+                document.getElementById('btn-save-sync-config').addEventListener('click', function () {
+                    var url = document.getElementById('input-sheets-url').value.trim();
+                    var coach = document.getElementById('input-coach-name').value.trim();
+                    syncCfg.url = url || DEFAULT_SHEETS_URL;
+                    syncCfg.coach = coach;
+                    saveSyncCfg();
+                    renderSyncUI('Configurazione salvata.');
+                    toast('Configurazione sync salvata');
+                });
+
+                document.getElementById('btn-sync-now').addEventListener('click', function () {
+                    flushSyncQueue(false);
+                });
+
+                function openSyncModal() {
+                    renderSyncUI();
+                    var modal = document.getElementById('global-sync-modal');
+                    if (modal) {
+                        modal.classList.remove('hidden');
+                        modal.style.display = 'flex';
+                    }
+                }
+                function closeSyncModal() {
+                    var modal = document.getElementById('global-sync-modal');
+                    if (modal) {
+                        modal.classList.add('hidden');
+                        modal.style.display = 'none';
+                    }
+                }
+                var globalPills = document.querySelectorAll('#btn-sync-pill, .btn-sync-pill-global');
+                for (var gpi = 0; gpi < globalPills.length; gpi++) {
+                    globalPills[gpi].addEventListener('click', openSyncModal);
+                }
+                var closeModalBtn = document.getElementById('btn-close-sync-modal');
+                if (closeModalBtn) closeModalBtn.addEventListener('click', closeSyncModal);
+
+                var mSaveBtn = document.getElementById('modal-btn-save-sync');
+                if (mSaveBtn) {
+                    mSaveBtn.addEventListener('click', function () {
+                        var url = document.getElementById('modal-input-sheets-url').value.trim();
+                        var coach = document.getElementById('modal-input-coach-name').value.trim();
+                        syncCfg.url = url || DEFAULT_SHEETS_URL;
+                        syncCfg.coach = coach;
+                        saveSyncCfg();
+                        renderSyncUI('Configurazione salvata.');
+                        toast('Configurazione sync salvata');
+                    });
+                }
+                var mSyncBtn = document.getElementById('modal-btn-sync-now');
+                if (mSyncBtn) mSyncBtn.addEventListener('click', function () { flushSyncQueue(false); });
+
+                var mPushAttBtn = document.getElementById('modal-btn-push-att');
+                if (mPushAttBtn) {
+                    mPushAttBtn.addEventListener('click', function () {
+                        if (enqueueAttendanceSnapshot()) {
+                            toast('Fotografia presenze di ' + getCatMeta().name + ' inviata in coda');
+                        }
+                    });
+                }
+                var mPushStBtn = document.getElementById('modal-btn-push-standings');
+                if (mPushStBtn) {
+                    mPushStBtn.addEventListener('click', function () {
+                        var rows = computeStandings(getCat());
+                        if (!rows.length) { toast('Nessun dato classifica da inviare', 'err'); return; }
+                        pushStandingsSnapshotToSheet();
+                        toast('Classifica di ' + getCatMeta().name + ' messa in coda sync');
+                    });
+                }
+
+                document.getElementById('btn-pull-standings').addEventListener('click', function () {
+                    var url = (syncCfg.url || DEFAULT_SHEETS_URL || '').trim();
+                    if (!url || !navigator.onLine) {
+                        toast('Serve connessione internet per leggere il foglio', 'err');
+                        return;
+                    }
+                    fetch(url + '?sheet=Classifiche')
+                        .then(function (r) { return r.json(); })
+                        .then(function (json) {
+                            if (json && json.ok) {
+                                toast('Connessione al foglio verificata (' + (json.data ? Math.max(0, json.data.length - 1) : 0) + ' righe)');
+                                renderSyncUI('Foglio Classifiche raggiungibile.', 'synced');
+                            } else {
+                                toast('Risposta non valida dal foglio', 'err');
+                            }
+                        })
+                        .catch(function () {
+                            toast('Lettura diretta bloccata dal browser: usa Sincronizza Ora o apri il Foglio', 'info');
+                        });
+                });
+
+                function getTodayDateIt() {
+                    var d = new Date();
+                    var dd = String(d.getDate()).padStart(2, '0');
+                    var mm = String(d.getMonth() + 1).padStart(2, '0');
+                    var yyyy = d.getFullYear();
+                    return dd + '/' + mm + '/' + yyyy;
+                }
+
+                function enqueueAttendanceSnapshot() {
+                    var cat = getCat();
+                    var catName = getCatMeta().name;
+                    var today = getTodayDateIt();
+                    var rows = (cat.players || []).map(function (p) {
+                        return [
+                            today,
+                            catName,
+                            p.name,
+                            p.present ? 'Presente' : 'Assente'
+                        ];
+                    });
+                    if (!rows.length) {
+                        toast('Nessun giocatore in rosa', 'err');
+                        return false;
+                    }
+                    enqueueSheetRows('Presenze', rows);
+                    return true;
+                }
+
+                /* Hook su salvataggio turno Torneo Random -> aggiorna SOLO Classifiche */
+                var saveRoundBtn = document.getElementById('btn-save-round');
+                if (saveRoundBtn) {
+                    saveRoundBtn.addEventListener('click', function () {
+                        var cat = getCat();
+                        var matches = cat.activeMatches || [];
+                        if (!matches.length) return;
+                        for (var i = 0; i < matches.length; i++) {
+                            if (!matches[i].result) return;
+                        }
+                        var sc = normalizeScoring(cat.scoring);
+                        var catName = getCatMeta().name;
+                        var ts = new Date().toISOString();
+
+                        /* Calcola classifica includendo anche il turno appena salvato */
+                        var catCopy = {
+                            players: cat.players || [],
+                            scoring: sc,
+                            history: (cat.history || []).concat([{ matches: matches }])
+                        };
+                        var rows = computeStandings(catCopy);
+                        var sheetRows = rows.map(function (r) {
+                            var pct = r.g > 0 ? (r.v / r.g) : 0;
+                            return [catName, r.name, r.pt, r.g, r.v, r.p, r.s, pct, ts];
+                        });
+                        if (sheetRows.length) {
+                            enqueueSheetRows('Classifiche', sheetRows);
+                        }
+                    }, true);
+                }
+
+                /* Backup Allenamento: Salva Config, Sincronizza Ora, Invia Presenze Ora */
+                var tSaveSync = document.getElementById('tbtn-save-sync-config');
+                if (tSaveSync) {
+                    tSaveSync.addEventListener('click', function () {
+                        syncCfg.url = (document.getElementById('tinput-sheets-url').value.trim()) || DEFAULT_SHEETS_URL;
+                        syncCfg.coach = document.getElementById('tinput-coach-name').value.trim();
+                        saveSyncCfg();
+                        renderSyncUI('Configurazione salvata.');
+                        toast('Configurazione sync salvata');
+                    });
+                }
+                var tSyncNow = document.getElementById('tbtn-sync-now');
+                if (tSyncNow) tSyncNow.addEventListener('click', function () { flushSyncQueue(false); });
+                var tPushAtt = document.getElementById('tbtn-push-attendance');
+                if (tPushAtt) {
+                    tPushAtt.addEventListener('click', function () {
+                        if (enqueueAttendanceSnapshot()) {
+                            toast('Fotografia presenze di ' + getCatMeta().name + ' inviata in coda');
+                        }
+                    });
+                }
+
+                /* Backup Partita: Salva Config, Sincronizza Ora, Invia Presenze Ora */
+                var pSaveSync = document.getElementById('pbtn-save-sync-config');
+                if (pSaveSync) {
+                    pSaveSync.addEventListener('click', function () {
+                        syncCfg.url = (document.getElementById('pinput-sheets-url').value.trim()) || DEFAULT_SHEETS_URL;
+                        syncCfg.coach = document.getElementById('pinput-coach-name').value.trim();
+                        saveSyncCfg();
+                        renderSyncUI('Configurazione salvata.');
+                        toast('Configurazione sync salvata');
+                    });
+                }
+                var pSyncNow = document.getElementById('pbtn-sync-now');
+                if (pSyncNow) pSyncNow.addEventListener('click', function () { flushSyncQueue(false); });
+                var pPushAtt = document.getElementById('pbtn-push-attendance');
+                if (pPushAtt) {
+                    pPushAtt.addEventListener('click', function () {
+                        if (enqueueAttendanceSnapshot()) {
+                            toast('Fotografia presenze di ' + getCatMeta().name + ' inviata in coda');
+                        }
+                    });
+                }
+
+                window.addEventListener('online', function () {
+                    renderSyncUI('Rete rilevata: avvio sincronizzazione...');
+                    flushSyncQueue(true);
+                });
+                var pushStandingsBtn = document.getElementById('btn-push-standings');
+                if (pushStandingsBtn) {
+                    pushStandingsBtn.addEventListener('click', function () {
+                        var cat = getCat();
+                        var catName = getCatMeta().name;
+                        var rows = computeStandings(cat);
+                        if (!rows.length) {
+                            toast('Nessun dato classifica da inviare', 'err');
+                            return;
+                        }
+                        pushStandingsSnapshotToSheet();
+                        toast('Classifica di ' + catName + ' messa in coda sync');
+                    });
+                }
+
+                var pushAttBtn = document.getElementById('btn-push-attendance');
+                if (pushAttBtn) {
+                    pushAttBtn.addEventListener('click', function () {
+                        if (enqueueAttendanceSnapshot()) {
+                            toast('Fotografia presenze di ' + getCatMeta().name + ' inviata in coda');
+                        }
+                    });
+                }
+
+                window.addEventListener('offline', function () {
+                    renderSyncUI('Modalità offline attiva', 'offline');
+                });
+            }
+
+            /* ===================== LINK FISSI GOOGLE DRIVE (SEDUTE & PRE-GARA) ===================== */
+            var DRIVE_LINKS_KEY = 'la_random_drive_links_v1';
+            // Incolla qui i tuoi link definitivi di Google Drive quando li avrai pronti:
+            var DEFAULT_SEDUTE_DRIVE_URL = '';
+            var DEFAULT_PREGARA_DRIVE_URL = '';
+
+            var driveLinksState = {
+                seduteUrl: DEFAULT_SEDUTE_DRIVE_URL,
+                pregaraUrl: DEFAULT_PREGARA_DRIVE_URL
+            };
+
+            function loadDriveLinks() {
+                try {
+                    var raw = window.localStorage.getItem(DRIVE_LINKS_KEY);
+                    if (raw) {
+                        var parsed = JSON.parse(raw);
+                        if (parsed && typeof parsed === 'object') {
+                            if (typeof parsed.seduteUrl === 'string' && parsed.seduteUrl.trim()) {
+                                driveLinksState.seduteUrl = parsed.seduteUrl.trim();
+                            }
+                            if (typeof parsed.pregaraUrl === 'string' && parsed.pregaraUrl.trim()) {
+                                driveLinksState.pregaraUrl = parsed.pregaraUrl.trim();
+                            }
+                        }
+                    }
+                } catch (e) {}
+            }
+
+            function saveDriveLinks() {
+                try {
+                    window.localStorage.setItem(DRIVE_LINKS_KEY, JSON.stringify(driveLinksState));
+                } catch (e) {}
+            }
+
+            function normalizeDriveUrl(raw) {
+                var val = String(raw || '').trim();
+                if (!val) return '';
+                if (!/^https?:\/\//i.test(val)) val = 'https://' + val;
+                try {
+                    var u = new URL(val);
+                    if (u.protocol === 'http:' || u.protocol === 'https:') return u.href;
+                } catch (e) {}
+                return null;
+            }
+
+            function renderDriveLinks() {
+                var sUrl = (driveLinksState.seduteUrl || '').trim();
+                var pUrl = (driveLinksState.pregaraUrl || '').trim();
+
+                var sBadge = document.getElementById('tdrive-status-badge');
+                var sInp = document.getElementById('tinput-drive-url');
+                if (sBadge) sBadge.textContent = sUrl ? 'Pronto' : 'Da configurare';
+                if (sInp && document.activeElement !== sInp) sInp.value = sUrl;
+
+                var pBadge = document.getElementById('pdrive-status-badge');
+                var pInp = document.getElementById('pinput-drive-url');
+                if (pBadge) pBadge.textContent = pUrl ? 'Pronto' : 'Da configurare';
+                if (pInp && document.activeElement !== pInp) pInp.value = pUrl;
+            }
+
+            function bindDriveLinksEvents() {
+                loadDriveLinks();
+                renderDriveLinks();
+
+                var tOpen = document.getElementById('tbtn-open-drive');
+                if (tOpen) {
+                    tOpen.addEventListener('click', function () {
+                        var url = (driveLinksState.seduteUrl || '').trim();
+                        if (!url) {
+                            toast('Link Drive Sedute da configurare', 'info');
+                            return;
+                        }
+                        window.open(url, '_blank', 'noopener');
+                    });
+                }
+
+                var tSave = document.getElementById('tbtn-save-drive-url');
+                if (tSave) {
+                    tSave.addEventListener('click', function () {
+                        var norm = normalizeDriveUrl(document.getElementById('tinput-drive-url').value);
+                        if (norm === null) {
+                            toast('Inserisci un URL valido', 'err');
+                            return;
+                        }
+                        driveLinksState.seduteUrl = norm;
+                        saveDriveLinks();
+                        renderDriveLinks();
+                        toast(norm ? 'Link Drive Sedute salvato' : 'Link Drive Sedute rimosso', 'info');
+                    });
+                }
+
+                var pOpen = document.getElementById('pbtn-open-drive');
+                if (pOpen) {
+                    pOpen.addEventListener('click', function () {
+                        var url = (driveLinksState.pregaraUrl || '').trim();
+                        if (!url) {
+                            toast('Link Drive Pre-Gara da configurare', 'info');
+                            return;
+                        }
+                        window.open(url, '_blank', 'noopener');
+                    });
+                }
+
+                var pSave = document.getElementById('pbtn-save-drive-url');
+                if (pSave) {
+                    pSave.addEventListener('click', function () {
+                        var norm = normalizeDriveUrl(document.getElementById('pinput-drive-url').value);
+                        if (norm === null) {
+                            toast('Inserisci un URL valido', 'err');
+                            return;
+                        }
+                        driveLinksState.pregaraUrl = norm;
+                        saveDriveLinks();
+                        renderDriveLinks();
+                        toast(norm ? 'Link Drive Pre-Gara salvato' : 'Link Drive Pre-Gara rimosso', 'info');
+                    });
+                }
+            }
+
+            window.addEventListener('DOMContentLoaded', function () {
+                try { bindSyncEvents(); } catch (e) {}
+                try { bindDriveLinksEvents(); } catch (e) {}
+            });
+
         })();
     </script>
+
+    <!-- MODALE GLOBALE SINCRONIZZAZIONE STAFF (TUTTE LE MODALITA) -->
+    <div id="global-sync-modal" class="hidden" style="position:fixed; inset:0; z-index:80; background:rgba(2,6,23,0.78); backdrop-filter:blur(6px); display:flex; align-items:center; justify-content:center; padding:14px;">
+        <div class="card" style="width:100%; max-width:460px; max-height:88dvh; overflow-y:auto; margin:0;">
+            <div class="card-header">
+                <div>
+                    <div class="card-title">Sincronizzazione Staff</div>
+                    <div class="card-subtitle">Attiva su Torneo Random, Allenamento e Partita.</div>
+                </div>
+                <button type="button" id="btn-close-sync-modal" class="btn-home-back">Chiudi ✕</button>
+            </div>
+            <div style="display:flex; flex-direction:column; gap:8px;">
+                <div style="display:flex; justify-content:space-between; align-items:center;">
+                    <span style="font-size:12px; color:var(--text-muted);">Coda invii</span>
+                    <span id="modal-sync-queue-badge" class="rule-badge">0 in coda</span>
+                </div>
+                <input id="modal-input-coach-name" class="text-input" type="text" placeholder="Nome allenatore / dispositivo (es. Luca - iPhone)" autocomplete="off">
+                <input id="modal-input-sheets-url" class="text-input" type="url" placeholder="URL Web App Google Apps Script" autocomplete="off">
+                <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+                    <button type="button" id="modal-btn-save-sync" class="btn btn-secondary">Salva Config</button>
+                    <button type="button" id="modal-btn-sync-now" class="btn btn-primary">Sincronizza Ora</button>
+                </div>
+                <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+                    <button type="button" id="modal-btn-push-att" class="btn btn-secondary">Invia Presenze Ora</button>
+                    <button type="button" id="modal-btn-push-standings" class="btn btn-secondary">Invia Classifica Ora</button>
+                </div>
+                <div id="modal-sync-status-text" style="font-size:12px; color:var(--text-muted);">Stato: pronto</div>
+            </div>
+        </div>
+    </div>
 </body>
 </html>
